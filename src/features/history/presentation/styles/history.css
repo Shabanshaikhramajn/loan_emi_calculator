@@ -1,0 +1,156 @@
+/* History feature styles: toolbar, list, items, empty state. */
+
+.history-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+
+.search__icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+.search__input {
+  width: 100%;
+  padding: 10px 14px 10px 36px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-solid);
+  font-size: 0.9rem;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.search__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+.history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-solid);
+  border: 1px solid var(--color-border);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.history-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+/* Exit animation; JS removes the item after --duration-exit (ANIMATION_MS.HISTORY_EXIT). */
+.history-item--leaving {
+  animation: collapse-out var(--duration-exit) var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+.history-item__main {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history-item__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.history-item__amount {
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-item__meta {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.history-item__result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.history-item__emi {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-item__interest {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.history-item__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.history-item__date {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.history-item__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+  font-size: 0.9rem;
+  animation: fade-in var(--duration-slow) ease both;
+}
+
+.history-empty__icon {
+  font-size: 2rem;
+  animation: float 3s ease-in-out infinite;
+}

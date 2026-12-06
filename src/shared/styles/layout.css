@@ -1,0 +1,261 @@
+/* App shell: header, navigation, main content area, footer. */
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 20px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.app-main:focus {
+  outline: none;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- Header ---------- */
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fade-in var(--duration-slow) ease both;
+}
+
+.app-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand__badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--color-primary), #8b5cf6);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  box-shadow: 0 12px 24px -12px var(--color-primary);
+  animation: float 4s ease-in-out infinite;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand__name {
+  font-size: clamp(1.15rem, 0.95rem + 1vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand__tagline {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.app-header__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.theme-toggle__icon {
+  display: inline-block;
+  animation: spin-in var(--duration-slow) var(--ease-spring);
+}
+
+/* ---------- Navigation ---------- */
+
+.nav {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  width: fit-content;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-base) ease,
+    color var(--duration-base) ease,
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.nav__link:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+.nav__link.is-active {
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  box-shadow: 0 6px 16px -8px var(--color-primary);
+}
+
+.nav__link:active {
+  transform: scale(0.97);
+}
+
+.nav__icon {
+  font-size: 1rem;
+}
+
+/* ---------- Footer ---------- */
+
+.app-footer {
+  flex-shrink: 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- Desktop: fit the viewport ---------- */
+
+/*
+ * On desktop-sized windows the shell is exactly one screen tall: header and
+ * footer stay put and the page content fills the space between them. Panels
+ * scroll internally if they ever have more than fits, so the page itself
+ * never needs scrolling up and down. Stacked (mobile) layouts scroll normally.
+ */
+@media (min-width: 861px) and (min-height: 600px) {
+  .app-shell {
+    height: 100dvh;
+    padding: 14px 20px 10px;
+    gap: 12px;
+  }
+
+  .app-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .app-header__top {
+    display: contents;
+  }
+
+  .brand {
+    order: 1;
+    margin-right: auto;
+  }
+
+  .nav {
+    order: 2;
+  }
+
+  .app-header__controls {
+    order: 3;
+  }
+
+  @media (max-height: 700px) {
+    .brand__tagline {
+      display: none;
+    }
+  }
+
+  .brand__badge {
+    width: 42px;
+    height: 42px;
+    font-size: 1.25rem;
+    border-radius: 14px;
+  }
+
+  .app-main {
+    flex: 1;
+    min-height: 0;
+    gap: 16px;
+    overflow-y: auto;
+    /* Room for card shadows, which overflow clipping would otherwise cut off. */
+    margin: -8px;
+    padding: 8px;
+  }
+
+  /* The router's wrapper takes the height left in <main>; long pages (History) overflow into <main>'s scrollbar. */
+  .app-main > .page {
+    flex: 1 1 0px; /* px, not %: a percentage basis would resolve to the content height here */
+    min-height: 0;
+  }
+
+  /* `.app-main` prefix: this must outrank pages.css, which loads later and sets align-items: start. */
+  .app-main .page-grid {
+    flex: 1 1 0px;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .page-grid > .card {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 20px;
+    gap: 14px;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 14px 14px 96px;
+  }
+
+  .brand__tagline {
+    display: none;
+  }
+
+  .nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .nav__link {
+    flex: 1;
+    justify-content: center;
+    padding: 9px 12px;
+  }
+}

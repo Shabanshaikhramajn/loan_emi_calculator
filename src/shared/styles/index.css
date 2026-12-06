@@ -1,0 +1,11 @@
+/*
+ * Global stylesheet entry. Order matters: tokens → reset → motion →
+ * shared components → layout → page styles. Feature styles are imported by
+ * each feature's index.ts, so a feature brings its own CSS with it.
+ */
+@import "./tokens.css";
+@import "./base.css";
+@import "./animations.css";
+@import "./components.css";
+@import "./layout.css";
+@import "../../pages/pages.css";

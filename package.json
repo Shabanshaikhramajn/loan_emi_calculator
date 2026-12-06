@@ -1,15 +1,21 @@
 {
   "name": "loan_emi_calculator",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.1.0",
+  "description": "Loan EMI calculator built with React + TypeScript using a layered, feature-module architecture with English/Hindi localization.",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui"
   },
   "dependencies": {
     "react": "^19.3.1",

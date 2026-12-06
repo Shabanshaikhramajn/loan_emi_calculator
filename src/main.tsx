@@ -1,13 +1,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./presentation/styles/variables.css";
-import "./presentation/styles/global.css";
-import "./presentation/styles/app.css";
-import App from "./App";
+import "@/shared/styles/index.css";
+import { App } from "@/app/App";
 
-const rootElement = document.getElementById("root");
+const ROOT_ELEMENT_ID = "root";
+
+const rootElement = document.getElementById(ROOT_ELEMENT_ID);
 if (!rootElement) {
-  throw new Error("Root element '#root' was not found in index.html");
+  throw new Error(`Root element "#${ROOT_ELEMENT_ID}" was not found in index.html`);
 }
 
 createRoot(rootElement).render(

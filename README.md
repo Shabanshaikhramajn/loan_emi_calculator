@@ -1,5 +1,7 @@
 # Loan EMI Calculator
 
+![Loan EMI Calculator screenshot](docs/screenshot.png)
+
 A loan EMI (Equated Monthly Instalment) calculator built with **React 19 + TypeScript**, structured the way a large production codebase would be: feature modules with clean-architecture layers, dependency injection, a typed English/Hindi localization system, and **138 automated tests**.
 
 Enter a loan amount, interest rate and tenure, and get the monthly EMI, total interest, total payment, an animated principal-vs-interest chart and a full repayment schedule. Every calculation is saved to a history you can search, filter, reuse, delete (with undo) or clear.
